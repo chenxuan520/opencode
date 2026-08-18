@@ -65,10 +65,10 @@ jobs:
             gh release create "${tag}" --repo "${GH_REPO}" --target "${GITHUB_SHA}" --title "${tag}" --notes "Release ${tag}"
           fi
 
-      - name: Build and upload binaries
+      - name: Build and upload TUI binaries
         env:
           OPENCODE_VERSION: ${{ steps.version.outputs.version }}
-        run: bun run --cwd packages/opencode build
+        run: bun run --cwd packages/opencode build --skip-embed-web-ui
 
       - name: Update Homebrew tap
         if: env.TAP_GITHUB_TOKEN != ''
