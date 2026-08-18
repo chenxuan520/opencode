@@ -1,8 +1,11 @@
 - To regenerate the legacy JavaScript SDK, run `./packages/sdk/js/script/build.ts`.
 - After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`. Do not edit `src/generated` or `src/generated-effect` directly.
 - Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk-next` composes Client, Core, and Server.
-- The default branch in this repo is `dev`.
-- Local `main` ref may not exist; use `dev` or `origin/dev` for diffs.
+- This is a self-maintained fork pinned from upstream OpenCode `v1.18.16`.
+- The default branch in this repo is `main`.
+- Treat upstream as a reference, not as the source of truth for this fork. Do not merge, rebase, cherry-pick, upgrade dependencies, or port upstream behavior changes unless the user explicitly asks for that exact change.
+- The maintenance goal is local TUI/CLI stability and predictable Homebrew releases, not tracking upstream feature churn.
+- Desktop app code and desktop release paths are intentionally not maintained in this fork.
 
 ## Branch Names
 
@@ -22,6 +25,10 @@ Examples: `fix(tui): simplify thinking toggle styling`, `docs: update contributi
 
 ### General Principles
 
+- Prefer stability over feature parity with upstream.
+- Keep behavior changes narrow and directly motivated by the user's workflow.
+- Do not add background automation, update checks, release flows, or upstream sync jobs unless explicitly requested.
+- Before changing retry/session/provider behavior, first check whether the change could break long-running local sessions or internal providers.
 - Keep things in one function unless composable or reusable
 - Do not extract single-use helpers preemptively. Inline the logic at the call site unless the helper is reused, hides a genuinely complex boundary, or has a clear independent name that improves the caller.
 - Avoid `try`/`catch` where possible

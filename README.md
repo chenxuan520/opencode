@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://opencode.ai">
+  <a href="https://github.com/chenxuan520/opencode">
     <picture>
       <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
       <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
@@ -7,11 +7,10 @@
     </picture>
   </a>
 </p>
-<p align="center">The open source AI coding agent.</p>
+<p align="center">Self-maintained OpenCode fork pinned from upstream v1.18.16.</p>
 <p align="center">
-  <a href="https://opencode.ai/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
-  <a href="https://www.npmjs.com/package/opencode-ai"><img alt="npm" src="https://img.shields.io/npm/v/opencode-ai?style=flat-square" /></a>
-  <a href="https://github.com/anomalyco/opencode/actions/workflows/publish.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/anomalyco/opencode/publish.yml?style=flat-square&branch=dev" /></a>
+  <a href="https://github.com/chenxuan520/opencode/releases"><img alt="Release" src="https://img.shields.io/github/v/release/chenxuan520/opencode?style=flat-square" /></a>
+  <a href="https://github.com/chenxuan520/homebrew-tap"><img alt="Homebrew tap" src="https://img.shields.io/badge/homebrew-chenxuan520%2Ftap-blue?style=flat-square" /></a>
 </p>
 
 <p align="center">
@@ -39,48 +38,30 @@
   <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-[![OpenCode Terminal UI](packages/web/src/assets/lander/screenshot.png)](https://opencode.ai)
+[![OpenCode Terminal UI](packages/web/src/assets/lander/screenshot.png)](https://github.com/chenxuan520/opencode)
 
 ---
+
+### Fork Policy
+
+This repository is maintained for a stable local TUI/CLI workflow. It intentionally does not track upstream automatically.
+
+- Upstream OpenCode is only a reference, not the source of truth for this fork.
+- Do not merge, rebase, cherry-pick, or port upstream changes unless there is an explicit reason to take that exact change.
+- Avoid upstream behavior churn. Prefer narrow fixes that preserve current local workflows.
+- Release automation builds TUI/CLI binaries and updates `chenxuan520/homebrew-tap`.
+- Desktop app code and desktop installers are intentionally not maintained here.
 
 ### Installation
 
 ```bash
-# YOLO
-curl -fsSL https://opencode.ai/install | bash
-
-# Package managers
-npm i -g opencode-ai@latest        # or bun/pnpm/yarn
-scoop install opencode             # Windows
-choco install opencode             # Windows
-brew install anomalyco/tap/opencode # macOS and Linux (recommended, always up to date)
-brew install opencode              # macOS and Linux (official brew formula, updated less)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-bin               # Arch Linux (Latest from AUR)
-mise use -g opencode               # Any OS
-nix run nixpkgs#opencode           # or github:anomalyco/opencode for latest dev branch
+brew tap chenxuan520/homebrew-tap
+brew install chenxuan520/tap/opencode
 ```
 
-> [!TIP]
-> Remove versions older than 0.1.x before installing.
+Published binaries are available at <https://github.com/chenxuan520/opencode/releases>.
 
-### Desktop App (BETA)
-
-OpenCode is also available as a desktop application. Download directly from the [releases page](https://github.com/anomalyco/opencode/releases) or [opencode.ai/download](https://opencode.ai/download).
-
-| Platform              | Download                           |
-| --------------------- | ---------------------------------- |
-| macOS (Apple Silicon) | `opencode-desktop-mac-arm64.dmg`   |
-| macOS (Intel)         | `opencode-desktop-mac-x64.dmg`     |
-| Windows               | `opencode-desktop-windows-x64.exe` |
-| Linux                 | `.deb`, `.rpm`, or `.AppImage`     |
-
-```bash
-# macOS (Homebrew)
-brew install --cask opencode-desktop
-# Windows (Scoop)
-scoop bucket add extras; scoop install extras/opencode-desktop
-```
+NPM publishing is optional and only runs when the repository has an `NPM_TOKEN` secret configured.
 
 #### Installation Directory
 
@@ -114,11 +95,11 @@ Learn more about [agents](https://opencode.ai/docs/agents).
 
 ### Documentation
 
-For more info on how to configure OpenCode, [**head over to our docs**](https://opencode.ai/docs).
+For more info on how to configure OpenCode, the upstream docs at <https://opencode.ai/docs> are still useful, but behavior may differ in this fork.
 
 ### Contributing
 
-If you're interested in contributing to OpenCode, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request.
+This fork is maintained for local stability. Keep changes small, explicit, and tied to the current TUI/CLI workflow.
 
 ### Building on OpenCode
 
